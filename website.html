@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Awarahu Clicks</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+
+            /* RIVER WALLPAPER */
+            background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Dark overlay for better readability */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+        }
+
+        /* BIG HEADING */
+        .title {
+            font-size: 42px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 360px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #4f6cf7;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3f5ce0;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4f6cf7;
+        }
+
+        #loginPage {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WEBSITE TITLE -->
+    <div class="title">Awarahu Clicks</div>
+
+    <!-- HOME PAGE -->
+    <div class="container" id="homePage">
+        <h2>Welcome 👋</h2>
+        <p>This is the home page of Awarahu Clicks.</p>
+        <p>Click below to contact us.</p>
+        <button onclick="showLogin()">Contact More</button>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div class="container" id="loginPage">
+        <h2>Login</h2>
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <button style="background:#999;" onclick="goHome()">Back to Home</button>
+    </div>
+
+    <script>
+        function showLogin() {
+            document.getElementById("homePage").style.display = "none";
+            document.getElementById("loginPage").style.display = "block";
+        }
+
+        function goHome() {
+            document.getElementById("loginPage").style.display = "none";
+            document.getElementById("homePage").style.display = "block";
+        }
+
+        function login() {
+            alert("Login clicked 🔐");
+        }
+    </script>
+
+</body>
+</html>
